@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RORO HOST</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+header {
+  background: #1b2940;
+  padding: 22px;
+  border-bottom: 2px solid #35d69a;
+}
+h1 { color: #35d69a; margin: 0; }
+.subtitle { color: #aab8ca; }
+main { padding: 25px 15px; }
+.card {
+  background: #1b2940;
+  border-radius: 15px;
+  padding: 22px;
+  margin: 15px auto;
+  max-width: 430px;
+}
+button {
+  background: #35d69a;
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 20px;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 10px;
+}
+button:active { opacity: .7; }
+.status { color: #35d69a; }
+</style>
+</head>
+<body>
+<header>
+<h1>RORO HOST</h1>
+<p class="subtitle">YOUR MINECRAFT HOSTING</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Welcome to RORO HOST</h2>
+<p>أنشئ سيرفر Minecraft الخاص بك!</p>
+<p class="status" id="status">Connecting...</p>
+</div>
+
+<div class="card">
+<h2>My Servers</h2>
+<p>لا توجد سيرفرات حتى الآن</p>
+<button onclick="alert('قريباً: إنشاء سيرفر')">
+Create Server
+</button>
+</div>
+
+<div class="card">
+<h2>Content Library</h2>
+<p>Bedrock Add-ons & Resource Packs</p>
+<button onclick="alert('قريباً: مكتبة الإضافات')">
+Browse Content
+</button>
+</div>
+
+<div class="card">
+<h2>Console</h2>
+<p>إدارة أوامر السيرفر</p>
+<button onclick="alert('قريباً: Console')">
+Open Console
+</button>
+</div>
+</main>
+
+<script>
+fetch('/api/status')
+.then(r => r.json())
+.then(data => {
+document.getElementById('status').textContent =
+data.name + ' : ' + data.status;
+})
+.catch(() => {
+document.getElementById('status').textContent =
+'Offline';
+});
+</script><section id="roro-servers" style="padding:20px;color:white">
+    <h2>My Servers</h2>
+
+    <div id="server-list">Loading servers...</div>
+</section>
+
+<script>
+async function loadServers() {
+    const list = document.getElementById('server-list');
+
+    try {
+        const response = await fetch('/api/servers');
+        const servers = await response.json();
+
+        list.innerHTML = '';
+
+        if (servers.length === 0) {
+            list.textContent = 'No servers yet.';
+            return;
+        }
+
+        servers.forEach(server => {
+            const item = document.createElement('div');
+            item.style.padding = '12px';
+            item.style.margin = '10px 0';
+            item.style.border = '1px solid #555';
+
+            const name = document.createElement('h3');
+            name.textContent = server.name;
+
+            const details = document.createElement('p');
+            details.textContent =
+                server.edition + ' | ' + server.status;
+
+            const remove = document.createElement('button');
+            remove.textContent = 'Delete Server';
+
+            remove.onclick = async () => {
+                if (!confirm('Delete this server record?')) return;
+
+                const result = await fetch(
+                    '/api/servers/' + encodeURIComponent(server.id),
+                    { method: 'DELETE' }
+                );
+
+                if (result.ok) loadServers();
+                else alert('Could not delete server');
+            };
+
+            item.append(name, details, remove);
+            list.appendChild(item);
+        });
+    } catch (error) {
+        list.textContent = 'Could not load servers.';
+    }
+}
+
+loadServers();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>RORO HOST</title>
+</head>
+<body style="background:#101827;color:white;text-align:center;font-family:Arial">
+<h1 style="color:#43d9a3">RORO HOST</h1>
+<h2>YOUR MINECRAFT HOSTING</h2>
+<p>Welcome to RORO HOST!</p>
+</body>
+</html>

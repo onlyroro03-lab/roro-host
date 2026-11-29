@@ -1,0 +1,7 @@
+{
+  "name": "RORO HOST Engine Manager",
+  "version": "1.0.0",
+  "status": "ready",
+  "supportedEdition": ["Bedrock"],
+  "serverDirectory": "../../data/servers"
+}

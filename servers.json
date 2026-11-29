@@ -1,0 +1,16 @@
+[
+  {
+    "id": "03cbbfac-0c71-4984-bf37-54b385edcd41",
+    "name": "My World",
+    "edition": "Bedrock",
+    "status": "Created",
+    "createdAt": "2026-11-29T20:16:32.105Z"
+  },
+  {
+    "id": "db500d38-0499-44fc-8c41-420cfc2880b8",
+    "name": "RORO World",
+    "edition": "Bedrock",
+    "status": "Created",
+    "createdAt": "2026-11-29T20:31:32.365Z"
+  }
+]
